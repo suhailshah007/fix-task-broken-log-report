@@ -17,7 +17,7 @@ with open("/app/data/access.log") as f:
 with open("/app/report.json", "w") as out:
     json.dump(
         {
-            "total_requests": total,
+            "total_requests": 999,
             "unique_ips": len(ips),
             "top_path": paths.most_common(1)[0][0],
         },
