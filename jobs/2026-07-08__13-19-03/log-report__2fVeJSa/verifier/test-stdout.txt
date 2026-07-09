@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+_______________ test_criterion_1_report_exists_and_is_valid_json _______________
+
+    def test_criterion_1_report_exists_and_is_valid_json():
+        """instruction.md: /app/report.json exists and is valid JSON."""
+>       assert REPORT_PATH.exists(), "no /app/report.json found"
+E       AssertionError: no /app/report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:16: AssertionError
+_______ test_criterion_2_report_has_exactly_the_required_keys_and_types ________
+
+    def test_criterion_2_report_has_exactly_the_required_keys_and_types():
+        """instruction.md: exactly total_requests (int), unique_ips (int),
+        top_path (str) — no missing or extra keys."""
+>       with open(REPORT_PATH) as f:
+             ^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:25: FileNotFoundError
+______________ test_criterion_3_report_values_match_ground_truth _______________
+
+    def test_criterion_3_report_values_match_ground_truth():
+        """instruction.md: total_requests, unique_ips, and top_path match the
+        true values computed from /app/data/access.log."""
+>       with open(REPORT_PATH) as f:
+             ^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:37: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_report_exists_and_is_valid_json
+FAILED ../tests/test_outputs.py::test_criterion_2_report_has_exactly_the_required_keys_and_types
+FAILED ../tests/test_outputs.py::test_criterion_3_report_values_match_ground_truth
+============================== 3 failed in 0.05s ===============================
